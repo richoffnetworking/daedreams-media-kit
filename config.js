@@ -106,7 +106,6 @@ window.SITE_CONFIG = {
       source: "vidIQ public channel statistics, September 19 – December 18, 2026"
     },
     videos: [
-      { id: "i41HhQZxQfM", title: "Plot twist: sometimes the detour IS the destination.", views: "567" },
       { id: "mFYQdypWll8", title: "3 Networking Tips To Remember",                          views: "1.3K" },
       { id: "3A9SFwyRAdo", title: "Building a business taught me these things",            views: "1.3K" },
       { id: "51uSjd_wrJE", title: "POV: “You look much happier.”",                          views: "2.1K" }
