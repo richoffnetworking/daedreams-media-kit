@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
 
   /* ---------- Contact ---------- */
   contact: {
-    email: "",                                   // ADD professional email, e.g. "collabs@richoffnetworking.com"
+    email: "DaedreamsCollabs@gmail.com",                                   // ADD professional email, e.g. "collabs@richoffnetworking.com"
     instagramDM: "https://ig.me/m/daedreams",    // opens an Instagram DM
     mediaKitPdf: ""                              // e.g. "assets/docs/Daedreams-Media-Kit.pdf" (hidden until added)
   },
