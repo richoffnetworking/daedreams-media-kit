@@ -97,6 +97,14 @@ window.SITE_CONFIG = {
      Add travel videos here as you publish them. */
   youtube: {
     channelUrl: "https://www.youtube.com/@daedreams_",
+    growth: {   // subscriber growth bars (verified). Remove or empty `rows` to hide.
+      title: "245% subscriber growth in 90 days",
+      rows: [
+        { label: "September 2026", value: 281 },
+        { label: "December 2026",  value: 969 }
+      ],
+      source: "vidIQ public channel statistics, September 19 – December 18, 2026"
+    },
     videos: [
       { id: "i41HhQZxQfM", title: "Plot twist: sometimes the detour IS the destination.", views: "567" },
       { id: "mFYQdypWll8", title: "3 Networking Tips To Remember",                          views: "1.3K" },

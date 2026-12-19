@@ -206,6 +206,21 @@
     $("#youtube").hidden = false;
     ytStats.forEach(function (s) { $("#ytStats").appendChild(statCard(s)); });
     if (!ytStats.length) $("#ytStats").hidden = true;
+    var G = Y.growth;
+    if (G && G.rows && G.rows.length) {
+      var gw = $("#ytGrowth"), max = Math.max.apply(null, G.rows.map(function (r) { return r.value; }));
+      gw.hidden = false;
+      gw.appendChild(h("h3", { text: G.title || "Subscriber growth" }));
+      G.rows.forEach(function (r) {
+        var bar = h("i"); bar.style.width = Math.max(4, r.value / max * 100) + "%";
+        gw.appendChild(h("div", { class: "grow-row" }, [
+          h("div", { class: "grow-top" }, [h("span", { text: r.label }), h("b", { text: fmt(r.value) })]),
+          h("div", { class: "grow-track" }, [bar])
+        ]));
+      });
+      if (has(G.source)) gw.appendChild(h("p", { class: "fine", text: "Source: " + G.source + "." }));
+      observe(gw);
+    }
     var playing = null;
     ytVids.forEach(function (v) {
       var thumb = h("div", { class: "vthumb" });
