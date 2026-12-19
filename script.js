@@ -25,6 +25,20 @@
     return i;
   }
 
+  // Sharpest available YouTube thumbnail: custom image -> 1280x720 -> 480x360 fallback.
+  function ytImg(id, custom, onFail) {
+    var steps = [];
+    if (custom) steps.push(custom);
+    steps.push("https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg", "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg");
+    var n = 0, i = new Image();
+    i.alt = ""; i.loading = "lazy"; i.decoding = "async";
+    function next() { n++; if (n < steps.length) i.src = steps[n]; else if (onFail) onFail(i); else i.remove(); }
+    i.onerror = next;
+    i.onload = function () { if (i.naturalWidth && i.naturalWidth <= 120 && n < steps.length - 1) next(); };
+    i.src = steps[0];
+    return i;
+  }
+
   document.documentElement.classList.add("js");
   $("#yr").textContent = new Date().getFullYear();
 
@@ -210,7 +224,7 @@
     if (F) {
       var fw = $("#ytFeature"); fw.hidden = false;
       var fth = h("div", { class: "yt-frame", role: "button", tabindex: "0", "aria-label": "Play video: " + F.title });
-      fth.appendChild(safeImg("https://i.ytimg.com/vi/" + F.id + "/hqdefault.jpg", "", function (i) { i.hidden = true; }));
+      fth.appendChild(ytImg(F.id, F.thumb, function (i) { i.hidden = true; }));
       fth.appendChild(h("span", { class: "play" }));
       function playF() {
         if (F.embed === false) { window.open("https://www.youtube.com/watch?v=" + F.id, "_blank", "noopener"); return; }
@@ -245,7 +259,7 @@
     var playing = null;
     ytVids.forEach(function (v) {
       var thumb = h("div", { class: "vthumb" });
-      var img = safeImg("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg", "", function (i) { thumb.insertBefore(h("div", { class: "plat", text: "YouTube" }), thumb.firstChild); i.hidden = true; });
+      var img = ytImg(v.id, v.thumb, function (i) { thumb.insertBefore(h("div", { class: "plat", text: "YouTube" }), thumb.firstChild); i.hidden = true; });
       thumb.appendChild(img); thumb.appendChild(h("span", { class: "play" }));
       var meta = h("div", { class: "vmeta" }, [h("b", { text: v.title }), h("span", { text: "YouTube" + (has(v.views) ? " · " + v.views + " views" : "") })]);
       var card = h("div", { class: "vcard reveal" }, [thumb, meta]);

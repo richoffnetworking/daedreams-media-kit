@@ -97,7 +97,7 @@ window.SITE_CONFIG = {
      Add travel videos here as you publish them. */
   youtube: {
     channelUrl: "https://www.youtube.com/@daedreams_",
-    featured: { id: "vorIMU98okM", title: "Traveling With My Son to the Bahamas on a Budget", embed: false },   // long-form story (16:9). embed:false = opens on YouTube; set true (or delete) once "Allow embedding" is on in YouTube Studio
+    featured: { id: "vorIMU98okM", title: "Traveling With My Son to the Bahamas on a Budget", embed: false, thumb: "" },   // long-form story (16:9). embed:false = opens on YouTube; set true (or delete) once "Allow embedding" is on in YouTube Studio
     growth: {   // subscriber growth bars (verified). Remove or empty `rows` to hide.
       title: "245% subscriber growth in 90 days",
       rows: [
@@ -107,8 +107,8 @@ window.SITE_CONFIG = {
       source: "vidIQ public channel statistics, September 19 – December 18, 2026"
     },
     videos: [
-      { id: "mFYQdypWll8", title: "3 Networking Tips To Remember",                          views: "1.3K" },
-      { id: "3A9SFwyRAdo", title: "Building a business taught me these things",            views: "1.3K" },
+      { id: "mFYQdypWll8", thumb: "", title: "3 Networking Tips To Remember",                          views: "1.3K" },
+      { id: "3A9SFwyRAdo", thumb: "", title: "Building a business taught me these things",            views: "1.3K" },
     ]
   },
 
