@@ -202,10 +202,31 @@
   /* ---------- YouTube ---------- */
   var Y = C.youtube || {}, ytStats = (A.youtube || []).filter(function (s) { return has(s.value); }),
       ytVids = (Y.videos || []).filter(function (v) { return v && /^[\w-]{11}$/.test(v.id || ""); });
-  if (ytStats.length || ytVids.length) {
+  var F = Y.featured && /^[\w-]{11}$/.test(Y.featured.id || "") ? Y.featured : null;
+  if (ytStats.length || ytVids.length || F) {
     $("#youtube").hidden = false;
     ytStats.forEach(function (s) { $("#ytStats").appendChild(statCard(s)); });
     if (!ytStats.length) $("#ytStats").hidden = true;
+    if (F) {
+      var fw = $("#ytFeature"); fw.hidden = false;
+      var fth = h("div", { class: "yt-frame", role: "button", tabindex: "0", "aria-label": "Play video: " + F.title });
+      fth.appendChild(safeImg("https://i.ytimg.com/vi/" + F.id + "/hqdefault.jpg", "", function (i) { i.hidden = true; }));
+      fth.appendChild(h("span", { class: "play" }));
+      function playF() {
+        if (F.embed === false) { window.open("https://www.youtube.com/watch?v=" + F.id, "_blank", "noopener"); return; }
+        if (fth.dataset.on) return; fth.dataset.on = 1;
+        fth.removeAttribute("role"); fth.removeAttribute("tabindex");
+        fth.textContent = "";
+        fth.appendChild(h("iframe", { src: "https://www.youtube-nocookie.com/embed/" + F.id + "?autoplay=1&rel=0&playsinline=1", title: F.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" }));
+      }
+      fth.addEventListener("click", playF);
+      fth.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playF(); } });
+      fw.appendChild(h("p", { class: "eyebrow gold", text: "Featured long-form story" }));
+      fw.appendChild(fth);
+      fw.appendChild(h("h3", { text: F.title }));
+      if (F.embed === false) fw.appendChild(h("p", { class: "fine", text: "Opens on YouTube." }));
+      observe(fw);
+    }
     var G = Y.growth;
     if (G && G.rows && G.rows.length) {
       var gw = $("#ytGrowth"), max = Math.max.apply(null, G.rows.map(function (r) { return r.value; }));

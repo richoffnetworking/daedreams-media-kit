@@ -97,6 +97,7 @@ window.SITE_CONFIG = {
      Add travel videos here as you publish them. */
   youtube: {
     channelUrl: "https://www.youtube.com/@daedreams_",
+    featured: { id: "vorIMU98okM", title: "Traveling With My Son to the Bahamas on a Budget", embed: false },   // long-form story (16:9). embed:false = opens on YouTube; set true (or delete) once "Allow embedding" is on in YouTube Studio
     growth: {   // subscriber growth bars (verified). Remove or empty `rows` to hide.
       title: "245% subscriber growth in 90 days",
       rows: [
