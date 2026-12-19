@@ -410,5 +410,5 @@
   }
   if (has(K.instagramDM)) cb.appendChild(h("a", { class: "btn " + (has(K.email) ? "btn-line" : "btn-solid"), href: K.instagramDM, target: "_blank", rel: "noopener noreferrer", text: "Instagram Direct Message" }));
   if (has(K.mediaKitPdf)) cb.appendChild(h("a", { class: "btn btn-line", href: K.mediaKitPdf, download: "", text: "Download Media Kit (PDF)" }));
-  if (!has(K.email)) { var cn = $("#contactNote"); cn.textContent = "For partnership inquiries, send a direct message on Instagram."; cn.hidden = false; }
+  var cn = $("#contactNote"); cn.textContent = has(K.email) ? "For partnership inquiries, email or send a direct message on Instagram." : "For partnership inquiries, send a direct message on Instagram."; cn.hidden = false;
 })();
