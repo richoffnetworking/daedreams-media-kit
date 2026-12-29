@@ -305,3 +305,8 @@ p+p{margin-top:1.1rem}
 .pillar:not(.has-img){min-height:0;justify-content:flex-start;border-top:2px solid var(--gold)}
 .pillar:not(.has-img) .pbody span{font-size:1.15rem;color:#8a6d34}
 @media(max-width:560px){.pillar:not(.has-img){min-height:0!important}}
+
+/* Shade behind the hero name so it stands out */
+.hero-title{text-shadow:.035em .035em 0 #F4B6CE,.06em .09em .22em rgba(150,60,100,.35)}
+.hero.has-media .hero-title{text-shadow:0 .04em .25em rgba(0,0,0,.55)}
+header a[aria-label="Daedreams — home"]{text-shadow:1px 1px 0 #F4B6CE,2px 2px 0 #F4B6CE,0 5px 12px rgba(150,60,100,.4)}
